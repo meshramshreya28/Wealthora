@@ -1,6 +1,14 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 
+import {
+  ChevronDown,
+  ArrowUpRight,
+  Menu,
+  X,
+  Sparkles,
+} from "lucide-react"
+
 function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false)
@@ -22,101 +30,193 @@ function Navbar() {
   ]
 
   return (
-    <nav className="sticky top-0 bg-[#07111f]/90 backdrop-blur-md border-b border-white/10 z-50">
 
-      <div className="flex justify-between items-center px-6 md:px-10 py-5">
+    <nav className="sticky top-0 z-50 backdrop-blur-xl bg-[#030712]/80 border-b border-white/10">
 
-        {/* LOGO */}
-        <Link to="/">
-          <h1 className="text-2xl font-bold text-emerald-400">Wealthora</h1>
-        </Link>
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
 
-        {/* DESKTOP NAV */}
-        <div className="hidden md:flex gap-6 text-sm items-center">
+        <div className="flex items-center justify-between py-5">
 
-          {mainLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="hover:text-emerald-400 transition"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {/* LOGO */}
 
-          {/* MORE DROPDOWN */}
-          <div className="relative">
-            <button
-              onClick={() => setMoreOpen(!moreOpen)}
-              className="flex items-center gap-1 hover:text-emerald-400 transition"
-            >
-              More
-              <svg
-                className={`w-3 h-3 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`}
-                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          <Link
+            to="/"
+            className="flex items-center gap-3"
+          >
+
+            <div className="w-11 h-11 rounded-2xl bg-emerald-400 flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-emerald-400/30">
+
+              W
+
+            </div>
+
+            <div>
+
+              <h1 className="text-2xl font-bold tracking-tight text-white">
+                Wealthora
+              </h1>
+
+              <p className="text-[11px] text-emerald-400 -mt-1">
+                Smart Investing
+              </p>
+
+            </div>
+
+          </Link>
+
+          {/* DESKTOP NAV */}
+
+          <div className="hidden lg:flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-3 py-2 backdrop-blur-xl">
+
+            {mainLinks.map((link) => (
+
+              <Link
+                key={link.to}
+                to={link.to}
+                className="relative px-5 py-2 rounded-full text-sm text-gray-300 hover:text-white hover:bg-white/5 transition duration-300"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
+
+                {link.label}
+
+              </Link>
+
+            ))}
+
+            {/* MORE DROPDOWN */}
+
+            <div className="relative">
+
+              <button
+                onClick={() => setMoreOpen(!moreOpen)}
+                className="flex items-center gap-1 px-5 py-2 rounded-full text-sm text-gray-300 hover:text-white hover:bg-white/5 transition duration-300"
+              >
+
+                More
+
+                <ChevronDown
+                  size={16}
+                  className={`transition duration-300 ${moreOpen ? "rotate-180" : ""}`}
+                />
+
+              </button>
+
+              {moreOpen && (
+
+                <div className="absolute top-14 left-0 w-56 bg-[#0b1220]/95 border border-white/10 rounded-3xl p-3 backdrop-blur-2xl shadow-2xl">
+
+                  {moreLinks.map((link) => (
+
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMoreOpen(false)}
+                      className="group flex items-center justify-between px-4 py-3 rounded-2xl text-gray-300 hover:bg-white/5 hover:text-emerald-400 transition"
+                    >
+
+                      {link.label}
+
+                      <ArrowUpRight
+                        size={16}
+                        className="opacity-0 group-hover:opacity-100 transition"
+                      />
+
+                    </Link>
+
+                  ))}
+
+                </div>
+
+              )}
+
+            </div>
+
+          </div>
+
+          {/* RIGHT SECTION */}
+
+          <div className="flex items-center gap-4">
+
+            {/* CTA BUTTON */}
+
+            <Link to="/contact">
+
+              <button className="hidden md:flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-black px-6 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 shadow-lg shadow-emerald-400/20">
+
+                <Sparkles size={18} />
+
+                Get Started
+
+              </button>
+
+            </Link>
+
+            {/* MOBILE MENU BUTTON */}
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="lg:hidden w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white"
+              aria-label="Toggle menu"
+            >
+
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+
             </button>
 
-            {moreOpen && (
-              <div className="absolute top-8 left-0 bg-[#0b1728] border border-white/10 rounded-2xl py-3 w-44 shadow-xl">
-                {moreLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className="block px-5 py-2.5 text-gray-300 hover:text-emerald-400 hover:bg-white/5 transition"
-                    onClick={() => setMoreOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            )}
           </div>
 
         </div>
 
-        {/* DESKTOP BUTTON */}
-        <Link to="/contact">
-          <button className="hidden md:block bg-emerald-400 text-black px-5 py-2 rounded-full font-semibold hover:scale-105 transition">
-            Get Started
-          </button>
-        </Link>
-
-        {/* HAMBURGER BUTTON */}
-        <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`}></span>
-          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`}></span>
-          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}></span>
-        </button>
-
       </div>
 
       {/* MOBILE MENU */}
-      {menuOpen && (
-        <div className="md:hidden flex flex-col px-6 pb-6 gap-4 border-t border-white/10 pt-4">
-          {[...mainLinks, ...moreLinks].map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="text-gray-300 hover:text-emerald-400 transition text-lg"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link to="/contact" onClick={() => setMenuOpen(false)}>
-            <button className="w-full bg-emerald-400 text-black py-3 rounded-full font-semibold mt-2">
+
+      <div
+        className={`lg:hidden overflow-hidden transition-all duration-500 ${
+          menuOpen ? "max-h-screen border-t border-white/10" : "max-h-0"
+        }`}
+      >
+
+        <div className="px-6 py-6 bg-[#030712]/95 backdrop-blur-2xl">
+
+          <div className="flex flex-col gap-3">
+
+            {[...mainLinks, ...moreLinks].map((link) => (
+
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between px-5 py-4 rounded-2xl bg-white/[0.03] border border-white/5 text-gray-300 hover:text-emerald-400 hover:bg-white/5 transition duration-300"
+              >
+
+                {link.label}
+
+                <ArrowUpRight size={18} />
+
+              </Link>
+
+            ))}
+
+          </div>
+
+          {/* MOBILE CTA */}
+
+          <Link
+            to="/contact"
+            onClick={() => setMenuOpen(false)}
+          >
+
+            <button className="w-full mt-6 bg-emerald-400 hover:bg-emerald-300 text-black py-4 rounded-2xl font-semibold transition duration-300">
+
               Get Started
+
             </button>
+
           </Link>
+
         </div>
-      )}
+
+      </div>
 
     </nav>
   )
