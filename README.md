@@ -123,30 +123,6 @@ npm run build
 
 ---
 
-# 📸 Screenshots
-
-## Home Page
-
-(Add Screenshot)
-
-## About Page
-
-(Add Screenshot)
-
-## Blog Page
-
-(Add Screenshot)
-
-## Calculator Page
-
-(Add Screenshot)
-
-## Mobile View
-
-(Add Screenshot)
-
----
-
 # 👩‍💻 Developed By
 
 Shreya Meshram
